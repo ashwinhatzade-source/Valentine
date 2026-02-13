@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Will You Be My Valentine?</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        background: linear-gradient(135deg, #141e30, #243b55, #ff4e8b);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .container {
+        text-align: center;
+        color: white;
+        position: relative;
+    }
+
+    h1 {
+        font-size: 52px;
+        margin-bottom: 50px;
+        text-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+    }
+
+    .buttons {
+        display: inline-flex;
+        gap: 30px;
+    }
+
+    button {
+        padding: 18px 45px;
+        font-size: 22px;
+        border: none;
+        border-radius: 40px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    #yesBtn {
+        background-color: white;
+        color: #ff006e;
+        font-weight: bold;
+    }
+
+    #yesBtn:hover {
+        transform: scale(1.15);
+    }
+
+    #noBtn {
+        background-color: #ff006e;
+        color: white;
+        position: relative;
+    }
+
+    #message {
+        margin-top: 40px;
+        font-size: 28px;
+        display: none;
+        animation: pop 0.6s ease forwards;
+        max-width: 800px;
+        line-height: 1.6;
+    }
+
+    @keyframes pop {
+        from { transform: scale(0); opacity: 0; }
+        to { transform: scale(1); opacity: 1; }
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Sneha, Will You Be My Valentine?</h1>
+
+    <div class="buttons">
+        <button id="yesBtn" onclick="sayYes()">Yes</button>
+        <button id="noBtn">No</button>
+    </div>
+
+    <div id="message">
+        Yehhh finally..... Thank you for choosing me as your forever valentine bayko ❤️<br><br>
+        I promise that you will always be my first preference.<br>
+        I promise that I will take efforts to solve any misunderstanding between us.<br><br>
+        Big sorry... I know sometimes you may feel that marriage was one of the worst things that happened in your life.<br>
+        I will truly try that this should never be the case in the future.<br><br>
+        Love love 😘❤️
+    </div>
+</div>
+
+<!-- Romantic soft piano love music -->
+<audio id="romanticSong" preload="auto">
+    <source src="https://cdn.pixabay.com/download/audio/2022/10/25/audio_946c1e5d9e.mp3?filename=beautiful-romantic-piano-126102.mp3" type="audio/mpeg">
+</audio>
+
+<canvas id="fireworks"></canvas>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const song = document.getElementById("romanticSong");
+
+noBtn.addEventListener("mouseenter", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+function moveButton() {
+    const maxX = window.innerWidth - 150;
+    const maxY = window.innerHeight - 80;
+
+    const randomX = Math.floor(Math.random() * maxX);
+    const randomY = Math.floor(Math.random() * maxY);
+
+    noBtn.style.position = "fixed";
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+}
+
+function sayYes() {
+    document.getElementById("message").style.display = "block";
+    song.play();
+    launchFireworks();
+}
+
+const canvas = document.getElementById("fireworks");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+function launchFireworks() {
+    for (let i = 0; i < 6; i++) {
+        setTimeout(() => createExplosion(), i * 500);
+    }
+}
+
+function createExplosion() {
+    const x = Math.random() * canvas.width;
+    const y = Math.random() * canvas.height / 2;
+
+    for (let i = 0; i < 18; i++) {
+        const angle = Math.random() * 2 * Math.PI;
+        const speed = Math.random() * 4 + 1;
+        const dx = Math.cos(angle) * speed;
+        const dy = Math.sin(angle) * speed;
+        drawParticle(x, y, dx, dy);
+    }
+}
+
+function drawParticle(x, y, dx, dy) {
+    let life = 70;
+
+    function animate() {
+        if (life <= 0) return;
+
+        ctx.fillStyle = "hsl(" + Math.random()*360 + ", 100%, 65%)";
+        ctx.beginPath();
+        ctx.arc(x, y, 3, 0, Math.PI * 2);
+        ctx.fill();
+
+        x += dx;
+        y += dy;
+        life--;
+        requestAnimationFrame(animate);
+    }
+    animate();
+}
+</script>
+
+</body>
+</html>
